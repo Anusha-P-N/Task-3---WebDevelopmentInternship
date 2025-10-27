@@ -1,0 +1,109 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fff3e6;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Menu Page ---------- */
+.menu {
+  padding: 100px 20px;
+}
+.menu h1 {
+  color: #4a148c;
+}
+.buttons a {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 20px;
+  background: #6a1b9a;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.buttons a:hover {
+  background: #8e24aa;
+}
+
+/* ---------- Quiz ---------- */
+.quiz-container {
+  background: #fff;
+  margin: 100px auto;
+  width: 300px;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+   border-top: 8px solid #ffb703;
+      transition: 0.3s;
+}
+.quiz-container button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  background: #ffb703;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+/* ---------- API ---------- */
+.api-container {
+  margin-top: 150px;
+}
+.api-container button {
+  background: #6a1b9a;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+/* ---------- Responsive Layout ---------- */
+header {
+  background-color: #4a148c;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 30px;
+}
+
+.box {
+  background-color: #d1c4e9;
+  color: #222;
+  padding: 40px;
+  margin: 10px;
+  flex: 1 1 200px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+/* Mobile view */
+@media (max-width: 600px) {
+  .content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .box {
+    width: 80%;
+  }
+}

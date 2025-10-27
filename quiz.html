@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <h2>Simple Quiz</h2>
+    <div id="question"></div>
+    <div id="answers"></div>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. What does HTML stand for?",
+        answers: ["Hyper Text Markup Language", "Home Tool Markup Language", "High Text Markdown Language"],
+        correct: 0
+      },
+      {
+        question: "2. What is CSS used for?",
+        answers: ["Database handling", "Styling webpages", "Server scripting"],
+        correct: 1
+      },
+      {
+        question: "3. What language adds interactivity to a webpage?",
+        answers: ["JavaScript", "Python", "SQL"],
+        correct: 0
+      }
+    ];
+
+    let index = 0;
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+      answersEl.innerHTML = "";
+      questionEl.textContent = quizData[index].question;
+      quizData[index].answers.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = ans;
+        btn.onclick = () => checkAnswer(i);
+        answersEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(i) {
+      if (i === quizData[index].correct) {
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Wrong!");
+      }
+      index++;
+      if (index < quizData.length) loadQuestion();
+      else {
+        questionEl.textContent = "🎉 You’ve finished the quiz!";
+        answersEl.innerHTML = "";
+        nextBtn.style.display = "none";
+      }
+    }
+
+    nextBtn.onclick = loadQuestion;
+    loadQuestion();
+  </script>
+</body>
+</html>
